@@ -1,4 +1,4 @@
-# Apagar tela
+﻿# Apagar tela
 
 Script em PowerShell que apaga o monitor do notebook e **o mantém apagado**, sem desligar nem suspender a máquina.
 
@@ -19,6 +19,7 @@ O problema: a tela acendia sozinha alguns minutos depois.
 - Apaga a tela com `SC_MONITORPOWER`.
 - Reduz temporariamente o tempo de desligar a tela para 1 minuto e restaura o valor original ao sair.
 - Observa a última entrada (`GetLastInputInfo`). Se chegar um sinal e nada mais acontecer nos 4 segundos seguintes, considera um sinal solto e apaga de novo, quantas vezes for preciso.
+- Se um segundo sinal chegar até 30 segundos depois de reapagar, entende que você está tentando voltar e encerra.
 - Se vierem sinais seguidos, entende que você voltou e encerra.
 
 Não precisa de administrador.
@@ -44,6 +45,7 @@ powershell -ExecutionPolicy Bypass -File .\log-entrada-dispositivo.ps1 -Horas 3
 
 ## Limitações
 
-- Um toque único e isolado na volta é tratado como sinal solto e a tela apaga de novo. Basta continuar mexendo.
+- Um toque único na volta é tratado como sinal solto e a tela apaga de novo; um segundo toque em até 30 segundos encerra o script.
+- Se o receptor mandar dois sinais em menos de 30 segundos, a tela fica acesa.
 - Testado em um único notebook com Windows 11.
 - Não sei por que o receptor envia esse sinal; o script contorna o efeito.
